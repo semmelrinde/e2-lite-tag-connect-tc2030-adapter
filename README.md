@@ -10,7 +10,7 @@ A small, hand-solderable KiCad adapter board that connects a **Renesas E2 emulat
 
 *Renders from KiCad. The 3D model of J1 is a plain pin header; the real part is a shrouded box header.*
 
-**Status (November 2026):** design finished and checked (ERC 0, DRC 0 errors / 0 warnings / 0 unconnected / schematic parity 0, two independent reviews of every connection). Not built yet. Reports from builders are welcome via Issues.
+**Status (27 November 2026): built, tested and working.** The adapter connected an E2 emulator Lite (firmware V3.06) through a TC2030-IDC cable to a Renesas RA8P1 board, and Renesas Flash Programmer (rfp-cli) detected and read the target. Design checks: ERC 0, DRC 0 errors / 0 warnings / 0 unconnected / schematic parity 0, two independent reviews of every connection. Reports from other builders are welcome via Issues.
 
 Deutsch: [Kurzfassung unten](#deutsch).
 
@@ -167,6 +167,8 @@ Custom footprints: `BoxHeader_2x10_P1.27mm_Vertical_DC3` (pins as KiCad `PinHead
 ## Deutsch
 
 Kleiner Adapter zum Selberlöten: **Renesas E2 emulator Lite** (20-polig, 1,27 mm) auf **Tag-Connect TC2030-IDC**. Damit programmierst und debuggst du Renesas-RA-Mikrocontroller über ein TC2030-Pad.
+
+**Stand 27.11.2026: gebaut, getestet, funktioniert.** Der Adapter hat einen E2 emulator Lite (Firmware V3.06) über ein TC2030-IDC-Kabel mit einem Renesas-RA8P1-Board verbunden; der Renesas Flash Programmer (rfp-cli) erkennt und liest das Ziel.
 
 - **Belegung:** wie in der Tabelle oben. Pin 9 (UCON) liegt auf Masse.
 - **Schutz:** Die Idealdiode LM66100 schützt nur bei ausgeschaltetem Zielboard vor den 3,3 V des Emulators. Darum im Programm immer „Power Target From The Emulator: No“ einstellen.
