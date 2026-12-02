@@ -523,7 +523,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "E2Lite_TC2030_Adapter_V1.kicad_pro",
+    "filename": "E2Lite_TC2030_Adapter_V2.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -732,9 +732,9 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "Push_Button_V1.kicad_sch",
+        "filename": "E2Lite_TC2030_Adapter_V2.kicad_sch",
         "name": "Root",
-        "uuid": "4fbc71ad-7b2b-411c-a766-a7f673bb18a3"
+        "uuid": "5e2c0a1d-7c3b-4f2e-9a61-2b1e0c7d4a11"
       }
     ],
     "used_designators": "RN1-2",

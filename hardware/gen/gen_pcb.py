@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Erzeugt E2Lite_TC2030_Adapter_V1.kicad_pcb (mit KiCad-Python ausfuehren).
+"""Erzeugt E2Lite_TC2030_Adapter_V2.kicad_pcb (mit KiCad-Python ausfuehren).
 
-2 Lagen, 26 x 19,5 mm, alle SMD-Teile oben, zum Handloeten; GND auf F.Cu und B.Cu.
+2 Lagen, 26 x 21 mm, alle SMD-Teile oben, zum Handloeten; GND auf F.Cu und B.Cu.
 Netze und Footprints kommen aus gen/netlist.xml (kicad-cli sch export netlist).
 Routing von Hand nach WISSEN.md: Signale 0,15 mm (R3), VCC 0,3 mm, kein Via im Pad (R9),
 GND-Inseln mit >= 2 Vias (K2), keine Referenzen im Silk (P12), Pin-1-Marke frei (P41).
@@ -12,11 +12,14 @@ from pathlib import Path
 import pcbnew
 
 P = Path(__file__).resolve().parent.parent
-NAME = "E2Lite_TC2030_Adapter_V1"
+NAME = "E2Lite_TC2030_Adapter_V2"
 LIBDIR = str(P / "lib" / "E2L_TC.pretty")
 MM = pcbnew.FromMM
 
-X0, Y0, W, H = 100.0, 100.0, 26.0, 19.5
+X0, Y0, W, H = 100.0, 98.615, 26.0, 21.0
+# V2 (02.12.2026, nach dem Aufbau von V1: J1 stand oben ueber, Rand symmetrisch machen): Samtec SHF-110 ist 19,05 mm lang,
+# V1 hatte 16,2 angenommen. Platine 1,5 mm hoeher, J1 und J2 mittig auf derselben Achse (y 109,115),
+# Rand ueber/unter J1 je 0,975 mm. Bauteile wie V1, J2 samt Bahnen um 0,365 mm nach unten.
 
 # Fassung zum Handloeten (4.11.2026): J1 = 20-pol. 1,27-mm-Wanne THT, R/C 0603 Handloet-Pads,
 # U1 SC-70-6 mit laengeren Pads. Nur die Leiterplatte kommt von JLC.
@@ -25,7 +28,7 @@ X0, Y0, W, H = 100.0, 100.0, 26.0, 19.5
 # ref -> (x, y, Drehung)
 PLATZ = {
     "J1": (104.2, 103.4, 0),
-    "J2": (119.0, 106.21, 0),
+    "J2": (119.0, 106.575, 0),
     "R1": (110.0, 103.4, 0),
     "R2": (113.4, 104.67, 0),
     "R3": (110.0, 108.48, 0),
@@ -39,13 +42,13 @@ SIG, PWR = 0.15, 0.3
 # (Netz, Lage, Breite, Punkte)
 BAHNEN = [
     ("/SWDIO_E", "F.Cu", SIG, [(105.47, 103.4), (109.0875, 103.4)]),
-    ("/SWDIO_T", "F.Cu", SIG, [(110.9125, 103.4), (121.54, 103.4), (121.54, 106.21)]),
+    ("/SWDIO_T", "F.Cu", SIG, [(110.9125, 103.4), (121.54, 103.4), (121.54, 106.575)]),
     ("/SWCLK_E", "F.Cu", SIG, [(105.47, 104.67), (112.4875, 104.67)]),
-    ("/SWCLK_T", "F.Cu", SIG, [(114.3125, 104.67), (114.6, 104.67), (117.41, 107.48), (120.27, 107.48), (121.54, 108.75)]),
+    ("/SWCLK_T", "F.Cu", SIG, [(114.3125, 104.67), (114.6, 104.67), (117.775, 107.845), (120.27, 107.845), (121.54, 109.115)]),
     ("/RES_E", "F.Cu", SIG, [(105.47, 108.48), (109.0875, 108.48)]),
-    ("/NRESET_T", "F.Cu", SIG, [(110.9125, 108.48), (116.4, 108.48), (116.67, 108.75), (119.0, 108.75)]),
+    ("/NRESET_T", "F.Cu", SIG, [(110.9125, 108.48), (116.4, 108.48), (117.035, 109.115), (119.0, 109.115)]),
     # VCC_T: J2.1 auf B.Cu zum Via an C1, dann F.Cu an U1-VIN
-    ("/VCC_T", "B.Cu", PWR, [(119.0, 106.21), (117.0, 108.21), (117.0, 113.5875), (114.85, 115.7375)]),
+    ("/VCC_T", "B.Cu", PWR, [(119.0, 106.575), (117.0, 108.575), (117.0, 113.5875), (114.85, 115.7375)]),
     ("/VCC_T", "F.Cu", PWR, [(114.85, 115.7375), (113.6, 115.7375)]),
     ("/VCC_T", "F.Cu", PWR, [(113.6, 115.7375), (113.6, 114.25), (112.575, 114.25)]),
     # VCC_E2: U1-VOUT -> C2 -> C3 -> Via, auf B.Cu nach J1.1
@@ -68,23 +71,24 @@ VIAS = [
     ("/VCC_T", 114.85, 115.7375), ("/VCC_E2", 109.0, 114.3),
     ("/GND", 114.3, 113.6), ("/GND", 112.1, 118.45),
     # Stitching
-    ("/GND", 101.0, 101.3), ("/GND", 101.0, 104.67), ("/GND", 101.0, 108.5), ("/GND", 101.0, 112.5),
+    ("/GND", 101.0, 100.3), ("/GND", 101.0, 104.67), ("/GND", 101.0, 112.5),
     ("/GND", 101.0, 117.5), ("/GND", 109.0, 106.5), ("/GND", 114.0, 107.0), ("/GND", 116.0, 110.6),
-    ("/GND", 112.0, 101.6), ("/GND", 117.0, 101.6), ("/GND", 125.3, 102.0), ("/GND", 125.3, 109.0),
+    ("/GND", 112.0, 101.6), ("/GND", 117.0, 101.6), ("/GND", 125.3, 100.3),
+    ("/GND", 109.5, 99.8), ("/GND", 121.0, 99.8), ("/GND", 125.3, 109.0),
     ("/GND", 125.3, 116.0), ("/GND", 117.0, 117.3), ("/GND", 108.9, 118.75), ("/GND", 116.5, 116.0),
 ]
 # Text, Lage, x, y, Groesse, Drehung, gespiegelt
 TEXTE = [
-    ("E2 Lite", "F.Silkscreen", 104.2, 118.15, 1.0, 0, False),
-    ("TC2030-IDC", "F.Silkscreen", 120.3, 118.15, 1.0, 0, False),
-    ("Power target: NO", "B.Silkscreen", 113.0, 101.45, 1.0, 0, True),
-    ("E2L-TC V1  1V8 SWD", "B.Silkscreen", 113.0, 118.15, 1.0, 0, True),
-    ("VT", "B.Silkscreen", 116.0, 106.21, 1.0, 0, True),
-    ("RST", "B.Silkscreen", 115.7, 108.75, 1.0, 0, True),
-    ("GND", "B.Silkscreen", 115.7, 111.29, 1.0, 0, True),
-    ("DIO", "B.Silkscreen", 123.6, 106.21, 1.0, 0, True),
-    ("CLK", "B.Silkscreen", 123.6, 108.75, 1.0, 0, True),
-    ("nc", "B.Silkscreen", 123.3, 111.29, 1.0, 0, True),
+    ("E2 Lite", "F.Silkscreen", 101.0, 108.6, 0.8, 90, False),
+    ("TC2030-IDC", "F.Silkscreen", 120.27, 118.4, 1.0, 0, False),
+    ("Power target: NO", "B.Silkscreen", 113.0, 100.2, 1.0, 0, True),
+    ("E2L-TC V2  1V8 SWD", "B.Silkscreen", 113.0, 118.4, 1.0, 0, True),
+    ("VT", "B.Silkscreen", 116.0, 106.575, 1.0, 0, True),
+    ("RST", "B.Silkscreen", 115.7, 109.115, 1.0, 0, True),
+    ("GND", "B.Silkscreen", 115.7, 111.655, 1.0, 0, True),
+    ("DIO", "B.Silkscreen", 123.6, 106.575, 1.0, 0, True),
+    ("CLK", "B.Silkscreen", 123.6, 109.115, 1.0, 0, True),
+    ("nc", "B.Silkscreen", 123.3, 111.655, 1.0, 0, True),
 ]
 
 

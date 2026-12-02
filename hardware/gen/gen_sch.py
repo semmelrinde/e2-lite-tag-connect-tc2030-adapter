@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt den Schaltplan E2Lite_TC2030_Adapter_V1.kicad_sch.
+"""Erzeugt den Schaltplan E2Lite_TC2030_Adapter_V2.kicad_sch.
 
 Renesas E2 emulator Lite (RA, 20-pol. 1,27 mm ueber normales 20-pol. Flachbandkabel)
 -> TC2030-IDC (2x3 2,54 mm) -> TC2030-Pad auf dem Zielboard (1,8-5,5 V).
@@ -14,8 +14,8 @@ import uuid
 from pathlib import Path
 
 LIB = Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols")
-OUT = Path(__file__).resolve().parent.parent / "E2Lite_TC2030_Adapter_V1.kicad_sch"
-PROJ = "E2Lite_TC2030_Adapter_V1"
+OUT = Path(__file__).resolve().parent.parent / "E2Lite_TC2030_Adapter_V2.kicad_sch"
+PROJ = "E2Lite_TC2030_Adapter_V2"
 SCH_UUID = "5e2c0a1d-7c3b-4f2e-9a61-2b1e0c7d4a11"
 
 
@@ -166,7 +166,7 @@ def main():
     libs = "\n".join(lib_symbol(l) for l in used)
     s = f'''(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
 (uuid "{SCH_UUID}") (paper "A4")
-(title_block (title "E2 Lite (RA) -> TC2030-IDC Adapter V1") (date "2026-11-04") (rev "V1") (company "github.com/semmelrinde")
+(title_block (title "E2 Lite (RA) -> TC2030-IDC Adapter V2") (date "2026-12-02") (rev "V2") (company "github.com/semmelrinde")
  (comment 1 "E2 Lite 20-pol. 1,27 mm -> Flachbandkabel 20-pol. (oder Renesas RTE0T00020KCAC0000J) -> J1; TC2030-IDC -> J2")
  (comment 2 "E2-Belegung: Renesas R20UT4686 Rev.3.60 Tab. 2.3; Ziel: TC2030-Pad, VTref 1,8-5,5 V")
  (comment 3 "U1 sperrt 3,3 V vom Emulator nur bei ausgeschaltetem Board sicher: im Werkzeug immer 'Power target: No'"))

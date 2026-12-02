@@ -10,7 +10,9 @@ A small, hand-solderable KiCad adapter board that connects a **Renesas E2 emulat
 
 *Renders from KiCad. The 3D model of J1 is a plain pin header; the real part is a shrouded box header.*
 
-**Status (27 November 2026): built, tested and working.** The adapter connected an E2 emulator Lite (firmware V3.06) through a TC2030-IDC cable to a Renesas RA8P1 board, and Renesas Flash Programmer (rfp-cli) detected and read the target. Design checks: ERC 0, DRC 0 errors / 0 warnings / 0 unconnected / schematic parity 0, two independent reviews of every connection. Reports from other builders are welcome via Issues.
+**Version 2 (2 December 2026):** same circuit and parts, board 1.5 mm taller (26 × 21 mm). On the built V1 the 20-pin header J1 (Samtec SHF-110, body 19.05 mm long) stuck out about 0.4 mm over the top edge. V2 centres J1 and J2 on one axis, with 0.975 mm of board above and below J1. V2 is not built yet; ERC 0, DRC 0 errors / 0 warnings / 0 unconnected / schematic parity 0. The V1 files are kept under the git tag [`v1`](https://github.com/semmelrinde/e2-lite-tag-connect-tc2030-adapter/tree/v1).
+
+**Status of V1 (27 November 2026): built, tested and working.** The adapter connected an E2 emulator Lite (firmware V3.06) through a TC2030-IDC cable to a Renesas RA8P1 board, and Renesas Flash Programmer (rfp-cli) detected and read the target. Design checks: ERC 0, DRC 0 errors / 0 warnings / 0 unconnected / schematic parity 0, two independent reviews of every connection. Reports from other builders are welcome via Issues.
 
 Deutsch: [Kurzfassung unten](#deutsch).
 
@@ -66,7 +68,7 @@ You also need:
 
 | Ref | Part number | Price | Notes |
 |---|---|---|---|
-| J1 | Samtec SHF-110-01-L-D-TH | CHF 2.25 | 19 mm long, about 0.4 mm longer than the outline on the board at the outer edge; harmless. Pins 0.41 mm square in 0.65 mm holes: a snug fit. |
+| J1 | Samtec SHF-110-01-L-D-TH | CHF 2.25 | Body 19.05 × 5.59 mm; from V2 on it sits fully on the board (on V1 it stuck out about 0.4 mm). Pins 0.41 mm square in 0.65 mm holes: a snug fit. |
 | J2 | Würth 61200621621 | CHF 0.41 | |
 | U1 | TI LM66100QDCKRQ1 (cut tape) | CHF 0.31 | LM66100DCKR was out of stock; the Q1 part is the automotive grade of the same chip |
 
@@ -90,8 +92,8 @@ Pictures of the real parts: we do not copy seller photos (they belong to the sel
 
 ## Ordering the PCB (JLCPCB or any other fab)
 
-- Gerber files: [`fabrication/E2Lite_TC2030_Adapter_V1_gerbers.zip`](fabrication/E2Lite_TC2030_Adapter_V1_gerbers.zip)
-- 2 layers, 26 × 19.5 mm, 1.6 mm FR-4, 1 oz copper, any colour, HASL (lead-free) or ENIG, tented vias, standard via size 0.3 mm (0.6 mm pad). No special options needed.
+- Gerber files: [`fabrication/E2Lite_TC2030_Adapter_V2_gerbers.zip`](fabrication/E2Lite_TC2030_Adapter_V2_gerbers.zip)
+- 2 layers, 26 × 21 mm, 1.6 mm FR-4, 1 oz copper, any colour, HASL (lead-free) or ENIG, tented vias, standard via size 0.3 mm (0.6 mm pad). No special options needed.
 
 ### Save money: add it to a PCB order you already have
 
@@ -149,7 +151,7 @@ fabrication/   Gerber + drill files (zip)
 images/        3D renders, schematic (PDF, SVG)
 ```
 
-Custom footprints: `BoxHeader_2x10_P1.27mm_Vertical_DC3` (pins as KiCad `PinHeader_2x10_P1.27mm_Vertical`, drill 0.65 mm, assumed body 5.8 × 16.2 mm) and `SOT-363_SC-70-6_HandSolder` (KiCad pad positions, pads extended outwards).
+Custom footprints: `BoxHeader_2x10_P1.27mm_Vertical_DC3` (pins as KiCad `PinHeader_2x10_P1.27mm_Vertical`, drill 0.65 mm, body 5.59 × 19.05 mm as Samtec SHF-110) and `SOT-363_SC-70-6_HandSolder` (KiCad pad positions, pads extended outwards).
 
 ## Related
 
@@ -168,7 +170,9 @@ Custom footprints: `BoxHeader_2x10_P1.27mm_Vertical_DC3` (pins as KiCad `PinHead
 
 Kleiner Adapter zum Selberlöten: **Renesas E2 emulator Lite** (20-polig, 1,27 mm) auf **Tag-Connect TC2030-IDC**. Damit programmierst und debuggst du Renesas-RA-Mikrocontroller über ein TC2030-Pad.
 
-**Stand 27.11.2026: gebaut, getestet, funktioniert.** Der Adapter hat einen E2 emulator Lite (Firmware V3.06) über ein TC2030-IDC-Kabel mit einem Renesas-RA8P1-Board verbunden; der Renesas Flash Programmer (rfp-cli) erkennt und liest das Ziel.
+**Version 2 (2.12.2026):** gleiche Schaltung und Teile, die Platine ist 1,5 mm höher (26 × 21 mm). Bei der gebauten V1 stand der 20-polige Stecker J1 oben etwa 0,4 mm über. In V2 liegen J1 und J2 mittig auf einer Achse. V2 ist noch nicht gebaut. Die V1-Dateien liegen unter dem Git-Tag `v1`.
+
+**Stand V1, 27.11.2026: gebaut, getestet, funktioniert.** Der Adapter hat einen E2 emulator Lite (Firmware V3.06) über ein TC2030-IDC-Kabel mit einem Renesas-RA8P1-Board verbunden; der Renesas Flash Programmer (rfp-cli) erkennt und liest das Ziel.
 
 - **Belegung:** wie in der Tabelle oben. Pin 9 (UCON) liegt auf Masse.
 - **Schutz:** Die Idealdiode LM66100 schützt nur bei ausgeschaltetem Zielboard vor den 3,3 V des Emulators. Darum im Programm immer „Power Target From The Emulator: No“ einstellen.
